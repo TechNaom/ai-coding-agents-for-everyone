@@ -5,8 +5,8 @@ prompting and reviewing agent-generated code like a senior engineer,
 understanding the agentic loop, building a real agent against a local,
 open-source model, and connecting it to tools via MCP.
 
-🔗 **Repo:** <https://github.com/TechNaom/ai-coding-agents-for-everyone>
-🔗 **Live UI:** <https://technaom.github.io/ai-coding-agents-for-everyone/>
+<img src="https://raw.githubusercontent.com/TechNaom/TechNaom/main/assets/icons/link.svg" width="16" height="16" align="center" alt=""> **Repo:** <https://github.com/TechNaom/ai-coding-agents-for-everyone>
+<img src="https://raw.githubusercontent.com/TechNaom/TechNaom/main/assets/icons/link.svg" width="16" height="16" align="center" alt=""> **Live UI:** <https://technaom.github.io/ai-coding-agents-for-everyone/>
 *(GitHub Pages not yet enabled — no root `index.html` yet)*
 
 This course follows the same philosophy as `mcp-for-everyone`:
