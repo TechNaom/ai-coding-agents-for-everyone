@@ -648,7 +648,7 @@ details.go-deeper summary::-webkit-details-marker {
 }
 
 details.go-deeper summary::before {
-  content: "🔬 ";
+  content: ""; display: inline-block; width: 1em; height: 1em; vertical-align: -0.15em; background: url("icons/microscope.svg") center / contain no-repeat; margin-right: 0.35em;
 }
 
 details.go-deeper summary::after {
@@ -683,7 +683,7 @@ details.go-deeper summary:hover {
 }
 
 .points-to-remember h2::before {
-  content: "✅";
+  content: ""; display: inline-block; width: 1em; height: 1em; vertical-align: -0.15em; background: url("icons/circle-check.svg") center / contain no-repeat;
 }
 
 .points-to-remember h2::after {
@@ -1341,7 +1341,7 @@ footer.site-footer a {
 }
 
 .reading-time::before {
-  content: "⏱ ";
+  content: ""; display: inline-block; width: 1em; height: 1em; vertical-align: -0.15em; background: url("icons/timer.svg") center / contain no-repeat; margin-right: 0.35em;
 }
 
 /* ---------- On-this-page table of contents ---------- */
@@ -1414,7 +1414,7 @@ footer.site-footer a {
 }
 
 .download-links a::before {
-  content: "⬇";
+  content: ""; display: inline-block; width: 1em; height: 1em; vertical-align: -0.15em; background: url("icons/download.svg") center / contain no-repeat;
 }
 
 /* ---------- Interview-question cards ---------- */
@@ -1816,7 +1816,7 @@ textarea.challenge-code:focus {
 }
 
 .quick-recap .label::before {
-  content: "📌 ";
+  content: ""; display: inline-block; width: 1em; height: 1em; vertical-align: -0.15em; background: url("icons/pin.svg") center / contain no-repeat; margin-right: 0.35em;
 }
 
 .quick-recap ul {
@@ -1973,7 +1973,7 @@ table {
 }
 
 .real-world .label::before {
-  content: "🌍";
+  content: ""; display: inline-block; width: 1em; height: 1em; vertical-align: -0.15em; background: url("icons/globe.svg") center / contain no-repeat;
   font-size: 16px;
 }
 
@@ -2969,3 +2969,13 @@ body::before {
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- Outline icons (Lucide, ISC) ---------- */
+span.ico { display: inline-block !important; width: 1.1em !important; height: 1.1em !important; vertical-align: -0.18em; padding: 0 !important; margin: 0 0.1em 0 0; border: 0 !important; box-shadow: none !important; background: transparent center / contain no-repeat !important; }
+span.ico.ico-circle-check { background-image: url("icons/circle-check.svg") !important; }
+span.ico.ico-download { background-image: url("icons/download.svg") !important; }
+span.ico.ico-globe { background-image: url("icons/globe.svg") !important; }
+span.ico.ico-microscope { background-image: url("icons/microscope.svg") !important; }
+span.ico.ico-pin { background-image: url("icons/pin.svg") !important; }
+span.ico.ico-timer { background-image: url("icons/timer.svg") !important; }
+/* ---------- end outline icons ---------- */
