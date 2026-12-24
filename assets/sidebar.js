@@ -92,3 +92,98 @@
     init();
   }
 })();
+
+
+/* ---- TechNaom star prompt (shared across the For Everyone courses) ----
+   Adds a "Star" link with the live star count to the top bar, and a
+   dismissible card at the end of every lesson. No pop-ups, no tracking. */
+(function () {
+  if (window.__tnStarCta) return;
+  window.__tnStarCta = true;
+
+  var HUB = "https://github.com/TechNaom/free-ai-courses";
+  var seg = (location.pathname.split("/")[1] || "").trim();
+  var repo = /github\.io$/.test(location.hostname) && seg ? seg : (document.documentElement.getAttribute("data-repo") || "");
+  if (!repo) return;
+  var url = "https://github.com/TechNaom/" + repo;
+
+  var css =
+    ".tn-star-link{display:inline-flex;align-items:center;gap:6px;font-weight:600}" +
+    ".tn-star-count{font-size:.8em;padding:1px 7px;border-radius:999px;background:rgba(255,201,60,.18)}" +
+    ".tn-star-card{margin:40px auto 24px;max-width:760px;padding:22px 24px;border-radius:14px;" +
+    "background:var(--color-navy,#101B33);color:#fff;font-family:inherit;position:relative;line-height:1.5}" +
+    ".tn-star-card h3{margin:0 0 6px;font-size:1.15rem;color:#fff}" +
+    ".tn-star-card p{margin:0 0 14px;color:rgba(255,255,255,.82)}" +
+    ".tn-star-card a.tn-btn{display:inline-block;margin:0 10px 8px 0;padding:9px 16px;border-radius:9px;" +
+    "font-weight:600;text-decoration:none}" +
+    ".tn-btn-star{background:var(--color-yellow,#FFC93C);color:#101B33}" +
+    ".tn-btn-hub{border:1px solid rgba(255,255,255,.4);color:#fff}" +
+    ".tn-star-close{position:absolute;top:10px;right:12px;background:none;border:0;color:rgba(255,255,255,.7);" +
+    "font-size:20px;cursor:pointer;line-height:1}";
+  var style = document.createElement("style");
+  style.textContent = css;
+  document.head.appendChild(style);
+
+  function fetchCount(cb) {
+    var key = "tn-stars-" + repo;
+    try {
+      var cached = JSON.parse(sessionStorage.getItem(key) || "null");
+      if (cached && Date.now() - cached.t < 3600000) return cb(cached.n);
+    } catch (e) {}
+    if (!window.fetch) return;
+    fetch("https://api.github.com/repos/TechNaom/" + repo)
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || typeof d.stargazers_count !== "number") return;
+        try { sessionStorage.setItem(key, JSON.stringify({ n: d.stargazers_count, t: Date.now() })); } catch (e) {}
+        cb(d.stargazers_count);
+      })
+      .catch(function () {});
+  }
+
+  function addNavLink() {
+    var nav = document.querySelector("header nav, .top-bar nav, nav");
+    if (!nav || nav.querySelector(".tn-star-link")) return;
+    var a = document.createElement("a");
+    a.href = url;
+    a.className = "tn-star-link";
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.setAttribute("aria-label", "Star this course on GitHub");
+    a.innerHTML = "&#9733; Star";
+    nav.appendChild(a);
+    fetchCount(function (n) {
+      if (n < 1) return;
+      var s = document.createElement("span");
+      s.className = "tn-star-count";
+      s.textContent = n;
+      a.appendChild(s);
+    });
+  }
+
+  function addCard() {
+    var isLesson = /lesson|chapters\/|session|week/i.test(location.pathname);
+    if (!isLesson) return;
+    try { if (localStorage.getItem("tn-star-card-off-" + repo)) return; } catch (e) {}
+    var host = document.querySelector("main") || document.body;
+    var card = document.createElement("aside");
+    card.className = "tn-star-card";
+    card.setAttribute("aria-label", "Support this free course");
+    card.innerHTML =
+      '<button class="tn-star-close" aria-label="Hide this message">&times;</button>' +
+      "<h3>Did this lesson help you?</h3>" +
+      "<p>This course is free and always will be. A star on GitHub helps other learners find it, " +
+      "and it tells us which lessons to build next.</p>" +
+      '<a class="tn-btn tn-btn-star" target="_blank" rel="noopener" href="' + url + '">&#9733; Star on GitHub</a>' +
+      '<a class="tn-btn tn-btn-hub" target="_blank" rel="noopener" href="' + HUB + '">See all free TechNaom courses</a>';
+    card.querySelector(".tn-star-close").addEventListener("click", function () {
+      card.remove();
+      try { localStorage.setItem("tn-star-card-off-" + repo, "1"); } catch (e) {}
+    });
+    host.appendChild(card);
+  }
+
+  function run() { addNavLink(); addCard(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
+  else run();
+})();
