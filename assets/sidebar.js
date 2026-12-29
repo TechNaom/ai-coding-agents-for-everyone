@@ -187,3 +187,35 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
   else run();
 })();
+
+
+/* Links to the author, on every page of the course: website, LinkedIn and GitHub. */
+(function () {
+  const LINKS = [
+    ["My website", "https://manoharpapasani.pages.dev"],
+    ["LinkedIn", "https://www.linkedin.com/in/manohar-papasani-b89916aa/"],
+    ["GitHub", "https://github.com/TechNaom"],
+  ];
+  function authorLinks() {
+    if (document.querySelector(".author-links")) return;
+    const nav = document.createElement("nav");
+    nav.className = "author-links";
+    nav.setAttribute("aria-label", "Manohar Papasani online");
+    nav.style.cssText = "display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 12px;padding:18px 16px 22px;font-size:16px;line-height:1.4";
+    const who = document.createElement("span");
+    who.textContent = "Follow Manohar Papasani:";
+    nav.append(who);
+    LINKS.forEach(([name, url]) => {
+      const a = document.createElement("a");
+      a.href = url;
+      a.target = "_blank";
+      a.rel = "noopener me";
+      a.textContent = name;
+      a.style.cssText = "display:inline-block;padding:9px 18px;border-radius:999px;background:#0b569b;color:#fff;font-weight:700;text-decoration:none";
+      nav.append(a);
+    });
+    const footer = document.querySelector("footer.site-footer, footer");
+    if (footer) footer.append(nav); else document.body.append(nav);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", authorLinks); else authorLinks();
+})();
