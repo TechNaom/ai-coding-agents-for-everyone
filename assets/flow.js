@@ -41,7 +41,7 @@
 
     function draw() {
       const at = f.stops.map(place), xs = at.map((p) => p[0]), ys = at.map((p) => p[1]);
-      const real = Math.max(...xs) - Math.min(...xs) + 350, wide = Math.max(real, phone.matches ? 620 : 0), left = Math.min(...xs) - 175 - (wide - real) / 2, top = Math.min(...ys) - 265, high = Math.max(...ys) - top + 135;
+      const real = Math.max(...xs) - Math.min(...xs) + 390, wide = Math.max(real, phone.matches ? 620 : 0), left = Math.min(...xs) - 195 - (wide - real) / 2, top = Math.min(...ys) - 265, high = Math.max(...ys) - top + 135;
       const road = (a, b, d) => `<g class="road" data-road="${a}-${b}"><path class="link" marker-end="url(#tip)" d="${d}"/><path class="glow" d="${d}"/><path class="run" marker-end="url(#tip-on)" d="${d}"/></g>`;
       const line = ([a, b, bend]) => {
         const [x1, y1] = at[a], [x2, y2] = at[b], d = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / d, uy = (y2 - y1) / d;
