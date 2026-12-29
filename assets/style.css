@@ -2314,7 +2314,7 @@ body::before {
   height: 24px;
   margin-right: 8px;
   vertical-align: -6px;
-  background: url("rag-mark.svg") center / contain no-repeat;
+  background: url("course-mark.svg") center / contain no-repeat;
 }
 
 .hero {
