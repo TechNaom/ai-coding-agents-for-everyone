@@ -46,11 +46,13 @@ def check() -> int:
 
 def put() -> None:
     for n, rows in LESSONS.items():
-        page = next(p for kind in ("session", "chapter") for p in (ROOT / "chapters").glob(f"{kind}-{n}-*/lesson.html"))
+        page = next(p for kind in ("chapters/session", "chapters/chapter", "sessions/day") for p in ROOT.glob(f"{kind}-{n}-*/lesson.html"))
         text = re.sub(rf"\n?{START}.*?{END}\n?", "", page.read_text(encoding="utf-8"), flags=re.S)
         items = "\n".join(f'    <li><a href="{LINKS[k][0]}">{html.escape(LINKS[k][2])}</a> <span>{html.escape(LINKS[k][3])}</span><br>{html.escape(say, quote=False)}</li>' for k, say in rows)
         block = f'\n{START}\n<section class="sources" id="sources">\n  <h2>Where this comes from</h2>\n  <p>Original papers and official guides. Read one when you want to know more.</p>\n  <ul>\n{items}\n  </ul>\n</section>\n{END}\n'
-        at = text.rindex('<div class="chapter-nav">')
+        at = text.rfind('<div class="chapter-nav">')
+        if at < 0:
+            at = text.rindex("</main>")
         at = text.rindex("\n", 0, at) + 1
         page.write_text(text[:at].rstrip("\n") + "\n" + block + "\n" + text[at:], encoding="utf-8", newline="\n")
     print(len(LESSONS), "lessons")
