@@ -1,0 +1,133 @@
+{
+ "page": "chapters/chapter-12-putting-an-agent-in-ci/lesson.html",
+ "after": {
+  "section-1": [
+   {
+    "pick": {
+     "q": "The agent runs at night on a server and needs a yes. Who gives it?",
+     "options": [
+      "Somebody will be there",
+      "Nobody"
+     ],
+     "right": 1,
+     "yes": "Yes. So decide before what it may do alone.",
+     "no": "At three in the morning?"
+    }
+   }
+  ],
+  "section-2": [
+   {
+    "pick": {
+     "q": "What is easier to allow: only read and comment, or repair as well?",
+     "options": [
+      "Read and comment",
+      "Repair as well"
+     ],
+     "right": 0,
+     "yes": "Yes. Begin with that.",
+     "no": "What can break if it only reads?"
+    }
+   }
+  ],
+  "section-4": [
+   {
+    "flow": {
+     "title": "The agent on the server",
+     "stops": [
+      {
+       "art": "person",
+       "name": "You send code",
+       "col": 0,
+       "lane": 0
+      },
+      {
+       "art": "gear",
+       "name": "The server starts",
+       "col": 1,
+       "lane": 0
+      },
+      {
+       "art": "robot",
+       "name": "The agent looks",
+       "col": 2,
+       "lane": 0
+      },
+      {
+       "art": "lock",
+       "name": "Its small rules",
+       "col": 3,
+       "lane": 0
+      },
+      {
+       "art": "mail",
+       "name": "A comment",
+       "col": 3,
+       "lane": 1
+      },
+      {
+       "art": "person",
+       "name": "You decide",
+       "col": 2,
+       "lane": 1
+      }
+     ],
+     "links": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       4,
+       5
+      ]
+     ],
+     "steps": [
+      {
+       "at": 0,
+       "card": "New code",
+       "say": "You send new code to the project."
+      },
+      {
+       "at": 1,
+       "card": "New code",
+       "say": "The server wakes up by itself."
+      },
+      {
+       "at": 2,
+       "card": "Line 12?",
+       "say": "The agent reads and finds something in line 12."
+      },
+      {
+       "at": 3,
+       "card": "Line 12?",
+       "say": "Its rules for the night are small: read and comment. Nothing else."
+      },
+      {
+       "at": 4,
+       "card": "\"Line 12: look here\"",
+       "say": "So it writes a comment."
+      },
+      {
+       "at": 5,
+       "card": "\"Line 12: look here\"",
+       "say": "And a person decides if the code comes in."
+      }
+     ],
+     "tall": true
+    }
+   }
+  ]
+ }
+}

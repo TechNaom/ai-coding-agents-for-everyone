@@ -1,0 +1,146 @@
+{
+ "page": "chapters/chapter-05-why-agents-loop-stall-or-go-off-the-rails/lesson.html",
+ "after": {
+  "looping": [
+   {
+    "pick": {
+     "q": "The key does not fit. You try it once more, and once more, ten times. Does that help?",
+     "options": [
+      "Yes",
+      "No, try something else"
+     ],
+     "right": 1,
+     "yes": "Yes. Tell this to the agent as well.",
+     "no": "Has the key changed?"
+    }
+   }
+  ],
+  "rails": [
+   {
+    "flow": {
+     "title": "One wrong step, and all the others follow",
+     "stops": [
+      {
+       "art": "bulb",
+       "name": "A guess",
+       "col": 0,
+       "lane": 0
+      },
+      {
+       "art": "page",
+       "name": "It is written down",
+       "col": 1,
+       "lane": 0
+      },
+      {
+       "art": "robot",
+       "name": "It believes it",
+       "col": 2,
+       "lane": 0
+      },
+      {
+       "art": "no",
+       "name": "Three wrong files",
+       "col": 3,
+       "lane": 0
+      },
+      {
+       "art": "person",
+       "name": "You look early",
+       "col": 1,
+       "lane": 1
+      },
+      {
+       "art": "yes",
+       "name": "Back on the road",
+       "col": 2,
+       "lane": 1
+      }
+     ],
+     "links": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       4,
+       5
+      ]
+     ],
+     "steps": [
+      {
+       "at": 0,
+       "card": "It must be the store",
+       "say": "At the start the agent guesses: it must be the store."
+      },
+      {
+       "at": 1,
+       "card": "It is the store",
+       "say": "Now it stands in the talk. A little later nobody knows that it was a guess."
+      },
+      {
+       "at": null,
+       "card": "",
+       "say": "From now on it believes it, and changes three files that were fine.",
+       "lit": [
+        2,
+        3
+       ]
+      },
+      {
+       "at": 4,
+       "card": "Is it the store?",
+       "say": "So you look early: how do you know that it is the store?"
+      },
+      {
+       "at": 5,
+       "card": "It was the date",
+       "say": "It checks. No, it was the date! One question saved an hour."
+      }
+     ],
+     "tall": true
+    }
+   }
+  ],
+  "premature-done": [
+   {
+    "pick": {
+     "q": "The agent says: \"Done!\" What do you do?",
+     "options": [
+      "Be happy",
+      "Try it"
+     ],
+     "right": 1,
+     "yes": "Yes. \"Done\" only means: it wants nothing more.",
+     "no": "Did you see it work?"
+    }
+   }
+  ],
+  "mitigation": [
+   {
+    "pick": {
+     "q": "The talk is long and quite mixed up. What helps most?",
+     "options": [
+      "Write more and more",
+      "Begin fresh, with a short summary"
+     ],
+     "right": 1,
+     "yes": "Yes. A clean table for a new start.",
+     "no": "Does more paper make the table cleaner?"
+    }
+   }
+  ]
+ }
+}

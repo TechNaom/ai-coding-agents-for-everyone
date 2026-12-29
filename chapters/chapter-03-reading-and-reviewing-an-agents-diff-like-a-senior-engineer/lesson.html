@@ -124,6 +124,9 @@
 
   <section id="not-a-pr" class="subtopic">
     <h2>Why This Isn't Like Reviewing a Colleague's PR</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "A colleague can explain why they wrote a line. Can the agent do that too?", "options": ["Yes, just as well", "It can tell a nice story, but check it"], "right": 1, "yes": "Yes. Believe the code, not the story.", "no": "It always finds an explanation, even for a mistake."}</script></div>
+<!-- /moving pictures -->
     <p>
       Every engineer already knows how to review a pull request — so
       it's tempting to treat an agent's diff the same way and move on.
@@ -183,6 +186,9 @@
 
   <section id="checklist" class="subtopic">
     <h2>What to Actually Check</h2>
+<!-- moving pictures -->
+<figure class="flow"><script type="application/json">{"title": "Five looks at a change", "stops": [{"art": "page", "name": "The change", "col": 0, "lane": 0}, {"art": "question", "name": "Is it what I asked?", "col": 1, "lane": 0}, {"art": "map", "name": "Anything extra?", "col": 2, "lane": 0}, {"art": "book", "name": "Does it exist?", "col": 3, "lane": 0}, {"art": "gear", "name": "What if it is empty?", "col": 3, "lane": 1}, {"art": "chip", "name": "Is the test honest?", "col": 2, "lane": 1}, {"art": "yes", "name": "Take it", "col": 1, "lane": 1}], "links": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6]], "steps": [{"at": 0, "card": "14 new lines", "say": "The agent brings fourteen new lines."}, {"at": 1, "card": "14 new lines", "say": "Look 1. Is it what you asked for?"}, {"at": 2, "card": "14 new lines", "say": "Look 2. Did it change something that nobody asked for?"}, {"at": 3, "card": "14 new lines", "say": "Look 3. Do all the commands that it uses really exist?"}, {"at": 4, "card": "14 new lines", "say": "Look 4. What happens with an empty list?"}, {"at": 5, "card": "14 new lines", "say": "Look 5. Does the test really test something, or is it always green?"}, {"at": 6, "card": "14 good lines", "say": "Five times yes. Now you can take it."}], "tall": true}</script></figure>
+<!-- /moving pictures -->
     <p>
       "Read the diff carefully" isn't a checklist, it's a hope. Five
       concrete questions catch the failure modes that a glance, or even
@@ -258,6 +264,9 @@
 
   <section id="efficient-review" class="subtopic">
     <h2>Reviewing Efficiently, Not Evenly</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "Two changes: a new colour, and the login. Where do you look longer?", "options": ["The colour", "The login"], "right": 1, "yes": "Yes. Look long where a mistake hurts.", "no": "What is worse when it is wrong?"}</script></div>
+<!-- /moving pictures -->
     <p>
       Reading every line of every agent diff with equal, careful
       attention doesn't scale — agents produce diffs faster than any
@@ -395,6 +404,17 @@
     <span class="label">Interview questions (4 levels)</span>
     See <a href="interview-questions.html">Chapter 3 interview questions</a>.
   </div>
+
+<!-- sources -->
+<section class="sources" id="sources">
+  <h2>Where this comes from</h2>
+  <p>Original papers and official guides. Read one when you want to know more.</p>
+  <ul>
+    <li><a href="https://google.github.io/eng-practices/review/reviewer/looking-for.html">What to look for in a code review</a> <span>Google</span><br>The list that a big company uses.</li>
+    <li><a href="https://arxiv.org/abs/2211.03622">Do Users Write More Insecure Code with AI Assistants?</a> <span>Perry and others, 2022</span><br>Why people trust AI code too much.</li>
+  </ul>
+</section>
+<!-- /sources -->
 
   <div class="chapter-nav">
     <a href="../../index.html">&larr; All Chapters</a>

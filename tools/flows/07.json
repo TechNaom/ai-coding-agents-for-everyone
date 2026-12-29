@@ -1,0 +1,132 @@
+{
+ "page": "chapters/chapter-07-build-a-minimal-coding-agent/lesson.html",
+ "after": {
+  "tools": [
+   {
+    "pick": {
+     "q": "The agent has three tools: read, write, start a program. How does it know when to take which?",
+     "options": [
+      "From the short text beside each one",
+      "By magic"
+     ],
+     "right": 0,
+     "yes": "Yes. So write these texts clearly.",
+     "no": "What does it see of the tool?"
+    }
+   }
+  ],
+  "loop": [
+   {
+    "flow": {
+     "title": "Your own small agent",
+     "stops": [
+      {
+       "art": "person",
+       "name": "A task",
+       "col": 0,
+       "lane": 0
+      },
+      {
+       "art": "robot",
+       "name": "Ask the model",
+       "col": 1,
+       "lane": 0
+      },
+      {
+       "art": "question",
+       "name": "Does it want a tool?",
+       "col": 2,
+       "lane": 0
+      },
+      {
+       "art": "gear",
+       "name": "Do it",
+       "col": 2,
+       "lane": 1
+      },
+      {
+       "art": "cup",
+       "name": "The answer",
+       "col": 3,
+       "lane": 0
+      }
+     ],
+     "links": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       2,
+       4
+      ]
+     ],
+     "steps": [
+      {
+       "at": 0,
+       "card": "Write hello.txt",
+       "say": "You say: write a file with hello in it."
+      },
+      {
+       "at": 1,
+       "card": "Write hello.txt",
+       "say": "Your program asks the model."
+      },
+      {
+       "at": 2,
+       "card": "write: hello.txt",
+       "say": "Does the answer contain a wish for a tool? Yes!"
+      },
+      {
+       "at": 3,
+       "card": "write: hello.txt",
+       "say": "So your program writes the file."
+      },
+      {
+       "at": 1,
+       "card": "File is there",
+       "say": "And tells the model: it is there."
+      },
+      {
+       "at": 2,
+       "card": "All done",
+       "say": "A wish for a tool? No."
+      },
+      {
+       "at": 4,
+       "card": "hello.txt is ready",
+       "say": "Then this is the answer. The whole agent is only this circle."
+      }
+     ],
+     "tall": true
+    }
+   }
+  ],
+  "reliability": [
+   {
+    "pick": {
+     "q": "The small model asks for a tool and forgets the name of the file. What should your program do?",
+     "options": [
+      "Break down",
+      "Say kindly what is missing"
+     ],
+     "right": 1,
+     "yes": "Yes. Then it can do it better in the next round.",
+     "no": "Because of one forgotten word?"
+    }
+   }
+  ]
+ }
+}

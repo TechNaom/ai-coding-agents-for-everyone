@@ -1,0 +1,117 @@
+{
+ "page": "chapters/chapter-02-prompting-and-scoping-tasks-for-an-agent/lesson.html",
+ "after": {
+  "context": [
+   {
+    "pick": {
+     "q": "You tell a painter only: \"Paint!\" What is missing?",
+     "options": [
+      "Nothing",
+      "Which wall, and which colour"
+     ],
+     "right": 1,
+     "yes": "Yes. An agent needs that too.",
+     "no": "Will they guess your favourite colour?"
+    }
+   }
+  ],
+  "scoping": [
+   {
+    "flow": {
+     "title": "From a wish to a good task",
+     "stops": [
+      {
+       "art": "cloud",
+       "name": "A wish",
+       "col": 0,
+       "lane": 0
+      },
+      {
+       "art": "map",
+       "name": "Where?",
+       "col": 1,
+       "lane": 0
+      },
+      {
+       "art": "star",
+       "name": "When is it done?",
+       "col": 2,
+       "lane": 0
+      },
+      {
+       "art": "lock",
+       "name": "What not to touch?",
+       "col": 3,
+       "lane": 0
+      },
+      {
+       "art": "robot",
+       "name": "The agent",
+       "col": 4,
+       "lane": 0
+      }
+     ],
+     "links": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "steps": [
+      {
+       "at": 0,
+       "card": "The search is bad",
+       "say": "\"The search is bad.\" Nobody can work with that."
+      },
+      {
+       "at": 1,
+       "card": "In search.py",
+       "say": "Where is it? In search.py."
+      },
+      {
+       "at": 2,
+       "card": "Finds \"Müller\" too",
+       "say": "When is it done? When it finds names with dots as well."
+      },
+      {
+       "at": 3,
+       "card": "Not the store!",
+       "say": "What should it leave alone? The store. There it has to ask first."
+      },
+      {
+       "at": 4,
+       "card": "A clear task",
+       "say": "Now it knows where to begin and where to stop."
+      }
+     ]
+    }
+   }
+  ],
+  "stopping": [
+   {
+    "pick": {
+     "q": "The agent sees: for this I have to change the payments. You did not speak about that. What should it do?",
+     "options": [
+      "Just do it",
+      "Stop and ask"
+     ],
+     "right": 1,
+     "yes": "Yes. And you write that into the task before.",
+     "no": "Would you like to be asked?"
+    }
+   }
+  ]
+ }
+}

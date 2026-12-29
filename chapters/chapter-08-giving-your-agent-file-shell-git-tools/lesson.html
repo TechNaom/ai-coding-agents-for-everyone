@@ -88,6 +88,9 @@
 
   <section id="edit-file" class="subtopic">
     <h2>A Safer Edit Tool: Overwrite vs. Targeted Edit</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "One word in a book is wrong. What do you do?", "options": ["Write the whole book new", "Change the one word"], "right": 1, "yes": "Yes. That way nothing else gets broken.", "no": "And the other 300 pages?"}</script></div>
+<!-- /moving pictures -->
     <p>
       Chapter 7's <code>write_file</code> has exactly one behavior:
       replace the entire file. That's simple to implement, simple to
@@ -231,6 +234,9 @@
 
   <section id="git-tools" class="subtopic">
     <h2>Git as a Tool: git_status, git_diff, and the git_commit Question</h2>
+<!-- moving pictures -->
+<figure class="flow"><script type="application/json">{"title": "Look first, then save", "stops": [{"art": "robot", "name": "The agent", "col": 0, "lane": 0}, {"art": "page", "name": "It changes a file", "col": 1, "lane": 0}, {"art": "photo", "name": "What is different?", "col": 2, "lane": 0}, {"art": "person", "name": "You say yes", "col": 3, "lane": 0}, {"art": "box", "name": "Saved", "col": 4, "lane": 0}], "links": [[0, 1], [1, 2], [2, 3], [3, 4]], "steps": [{"at": 0, "card": "A small repair", "say": "The agent wants to repair something."}, {"at": 1, "card": "2 lines", "say": "It changes two lines. At least that is what it thinks."}, {"at": 2, "card": "2 lines + 1 file", "say": "Git shows what is really different. Oh, one more file!"}, {"at": 3, "card": "Only the 2 lines", "say": "You see it and say: only the two lines, please."}, {"at": 4, "card": "Only the 2 lines", "say": "And only then it is saved for good."}]}</script></figure>
+<!-- /moving pictures -->
     <p>
       An agent that can write and edit files but has no way to see what
       it actually changed is flying blind in a specific, avoidable way:
@@ -340,6 +346,9 @@ def git_commit(message, confirm=False):
 
   <section id="shell-hardening" class="subtopic">
     <h2>Hardening run_shell_command, Honestly</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "You make a list of ten forbidden commands. Is the agent safe now?", "options": ["Yes", "No, there is always an eleventh"], "right": 1, "yes": "Yes. Better: a list of what is allowed.", "no": "Did you think of all of them?"}</script></div>
+<!-- /moving pictures -->
     <p>
       Chapter 7's <code>run_shell_command</code> runs literally
       anything, via <code>subprocess.run(command, shell=True, ...)</code>.
@@ -606,6 +615,18 @@ def dispatch_tool_call(tc):
     <span class="label">Interview questions (4 levels)</span>
     See <a href="interview-questions.html">Chapter 8 interview questions</a>.
   </div>
+
+<!-- sources -->
+<section class="sources" id="sources">
+  <h2>Where this comes from</h2>
+  <p>Original papers and official guides. Read one when you want to know more.</p>
+  <ul>
+    <li><a href="https://arxiv.org/abs/2405.15793">SWE-agent: how the tools change what an agent can do</a> <span>Yang and others, 2024</span><br>Small, careful edit tools make a big difference.</li>
+    <li><a href="https://git-scm.com/docs/git-diff">git diff, the original guide</a> <span>Git</span><br>See what is really different.</li>
+    <li><a href="https://docs.python.org/3/library/subprocess.html">subprocess, with its safety notes</a> <span>Python</span><br>How to start a program safely.</li>
+  </ul>
+</section>
+<!-- /sources -->
 
   <div class="chapter-nav">
     <a href="../../index.html">&larr; All Chapters</a>

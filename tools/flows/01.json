@@ -1,0 +1,142 @@
+{
+ "page": "chapters/chapter-01-why-coding-agents-arent-just-autocomplete/lesson.html",
+ "after": {
+  "autocomplete-ceiling": [
+   {
+    "pick": {
+     "q": "Your phone suggests the next word. Can it also write the whole letter and post it?",
+     "options": [
+      "Yes",
+      "No, only the next word"
+     ],
+     "right": 1,
+     "yes": "Yes. A coding agent does the whole job, step by step.",
+     "no": "Who presses \"send\"?"
+    }
+   }
+  ],
+  "the-loop": [
+   {
+    "flow": {
+     "title": "How a coding agent works",
+     "stops": [
+      {
+       "art": "person",
+       "name": "Repair this, please",
+       "col": 0,
+       "lane": 0
+      },
+      {
+       "art": "robot",
+       "name": "Think",
+       "col": 1,
+       "lane": 0
+      },
+      {
+       "art": "gear",
+       "name": "Do",
+       "col": 2,
+       "lane": 1
+      },
+      {
+       "art": "photo",
+       "name": "Look",
+       "col": 1,
+       "lane": 1
+      },
+      {
+       "art": "yes",
+       "name": "Done",
+       "col": 2,
+       "lane": 0
+      }
+     ],
+     "links": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       1,
+       4
+      ]
+     ],
+     "steps": [
+      {
+       "at": 0,
+       "card": "The date is wrong",
+       "say": "You say: the date on the page is wrong."
+      },
+      {
+       "at": 1,
+       "card": "Where is the date?",
+       "say": "The agent thinks: where is the date made?"
+      },
+      {
+       "at": 2,
+       "card": "Open date.py",
+       "say": "It opens the file."
+      },
+      {
+       "at": 3,
+       "card": "Day and month swapped",
+       "say": "It looks: the day and the month are swapped!"
+      },
+      {
+       "at": 1,
+       "card": "Swap them back",
+       "say": "It thinks again: I'll swap them back."
+      },
+      {
+       "at": 2,
+       "card": "Change + test",
+       "say": "It changes the line and runs the test."
+      },
+      {
+       "at": 3,
+       "card": "The test is green",
+       "say": "It looks: green."
+      },
+      {
+       "at": 1,
+       "card": "The test is green",
+       "say": "Is something still missing? No."
+      },
+      {
+       "at": 4,
+       "card": "The date is right",
+       "say": "Done. That was the same circle, twice."
+      }
+     ],
+     "tall": true
+    }
+   }
+  ],
+  "autonomy": [
+   {
+    "pick": {
+     "q": "The agent works alone for an hour. What do you have to do afterwards?",
+     "options": [
+      "Nothing",
+      "Look at what it did"
+     ],
+     "right": 1,
+     "yes": "Yes. The more it does alone, the more you have to look.",
+     "no": "And if it was on the wrong road for an hour?"
+    }
+   }
+  ]
+ }
+}

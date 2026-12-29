@@ -1,0 +1,122 @@
+{
+ "page": "chapters/chapter-09-connecting-your-agent-to-mcp-servers/lesson.html",
+ "after": {
+  "what-is-mcp": [
+   {
+    "pick": {
+     "q": "Every phone had its own plug. What was the good idea?",
+     "options": [
+      "One plug for all",
+      "More drawers"
+     ],
+     "right": 0,
+     "yes": "Yes. MCP is such a plug, for tools.",
+     "no": "And where do you keep them all?"
+    }
+   }
+  ],
+  "the-bridge": [
+   {
+    "flow": {
+     "title": "The interpreter between two worlds",
+     "stops": [
+      {
+       "art": "house",
+       "name": "A tool server",
+       "col": 0,
+       "lane": 0
+      },
+      {
+       "art": "page",
+       "name": "Its list",
+       "col": 1,
+       "lane": 0
+      },
+      {
+       "art": "gear",
+       "name": "The interpreter",
+       "col": 2,
+       "lane": 0
+      },
+      {
+       "art": "robot",
+       "name": "Your agent",
+       "col": 3,
+       "lane": 0
+      }
+     ],
+     "links": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       2,
+       0,
+       1
+      ]
+     ],
+     "steps": [
+      {
+       "at": 0,
+       "card": "What can you do?",
+       "say": "At the start your program asks the server: what can you do?"
+      },
+      {
+       "at": 1,
+       "card": "5 tools",
+       "say": "It gets a list of five tools."
+      },
+      {
+       "at": 2,
+       "card": "5 tools",
+       "say": "The interpreter writes it in the way that your agent knows."
+      },
+      {
+       "at": 3,
+       "card": "5 tools",
+       "say": "For the agent they look like its own tools."
+      },
+      {
+       "at": 2,
+       "card": "Search \"date\"",
+       "say": "When it wants one, the interpreter carries the wish back."
+      },
+      {
+       "at": 0,
+       "card": "Search \"date\"",
+       "say": "And the server does it. The circle of the agent stays the same."
+      }
+     ],
+     "tall": false
+    }
+   }
+  ],
+  "trade-offs": [
+   {
+    "pick": {
+     "q": "You need one tiny tool, only for yourself. Do you build a whole server?",
+     "options": [
+      "Yes, always",
+      "No, a small function is enough"
+     ],
+     "right": 1,
+     "yes": "Yes. The plug is worth it when many want to use the tool.",
+     "no": "For one nail, a whole factory?"
+    }
+   }
+  ]
+ }
+}

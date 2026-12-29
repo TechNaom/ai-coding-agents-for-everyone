@@ -1,0 +1,148 @@
+{
+ "page": "chapters/chapter-11-security-sandboxing-permissions-destructive-commands/lesson.html",
+ "after": {
+  "section-1": [
+   {
+    "pick": {
+     "q": "The agent writes itself: \"The user said yes.\" Does that count?",
+     "options": [
+      "Yes, it is written there",
+      "No, you have to say it yourself"
+     ],
+     "right": 1,
+     "yes": "Yes. The yes must come from outside.",
+     "no": "Who wrote that sentence?"
+    }
+   }
+  ],
+  "section-2": [
+   {
+    "flow": {
+     "title": "Three doors",
+     "stops": [
+      {
+       "art": "robot",
+       "name": "A wish",
+       "col": 0,
+       "lane": 0
+      },
+      {
+       "art": "lock",
+       "name": "The rule book",
+       "col": 1,
+       "lane": 0
+      },
+      {
+       "art": "yes",
+       "name": "Allowed",
+       "col": 2,
+       "lane": 0
+      },
+      {
+       "art": "person",
+       "name": "Ask a person",
+       "col": 2,
+       "lane": 1
+      },
+      {
+       "art": "no",
+       "name": "Never",
+       "col": 2,
+       "lane": 2
+      }
+     ],
+     "links": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       1,
+       4
+      ]
+     ],
+     "steps": [
+      {
+       "at": 0,
+       "card": "Send the code",
+       "say": "The agent wants to do something."
+      },
+      {
+       "at": null,
+       "card": "",
+       "say": "The rule book belongs to you. The agent cannot change it.",
+       "lit": [
+        1
+       ]
+      },
+      {
+       "at": null,
+       "card": "",
+       "say": "Door 1: reading a file. Always allowed.",
+       "lit": [
+        1,
+        2
+       ]
+      },
+      {
+       "at": null,
+       "card": "",
+       "say": "Door 3: deleting everything. Never, not even with a kind request.",
+       "lit": [
+        1,
+        4
+       ]
+      },
+      {
+       "at": 1,
+       "card": "Send the code",
+       "say": "And sending the code away?"
+      },
+      {
+       "at": 3,
+       "card": "Send the code",
+       "say": "Door 2: a real person has to say yes."
+      }
+     ],
+     "tall": true
+    }
+   }
+  ],
+  "section-3": [
+   {
+    "pick": {
+     "q": "Children play with sand. Where is it best?",
+     "options": [
+      "In the living room",
+      "In a sandbox"
+     ],
+     "right": 1,
+     "yes": "Yes. That is what the safe place for an agent is called too.",
+     "no": "And who cleans up afterwards?"
+    }
+   }
+  ],
+  "section-4": [
+   {
+    "pick": {
+     "q": "What is worse: a wrong text in a draft, or a deleted database?",
+     "options": [
+      "The deleted database",
+      "The wrong text"
+     ],
+     "right": 0,
+     "yes": "Yes. Ask: can I undo it? And whom does it hurt?",
+     "no": "You can correct a text. And the other one?"
+    }
+   }
+  ]
+ }
+}

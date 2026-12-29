@@ -1,0 +1,117 @@
+{
+ "page": "chapters/chapter-08-giving-your-agent-file-shell-git-tools/lesson.html",
+ "after": {
+  "edit-file": [
+   {
+    "pick": {
+     "q": "One word in a book is wrong. What do you do?",
+     "options": [
+      "Write the whole book new",
+      "Change the one word"
+     ],
+     "right": 1,
+     "yes": "Yes. That way nothing else gets broken.",
+     "no": "And the other 300 pages?"
+    }
+   }
+  ],
+  "git-tools": [
+   {
+    "flow": {
+     "title": "Look first, then save",
+     "stops": [
+      {
+       "art": "robot",
+       "name": "The agent",
+       "col": 0,
+       "lane": 0
+      },
+      {
+       "art": "page",
+       "name": "It changes a file",
+       "col": 1,
+       "lane": 0
+      },
+      {
+       "art": "photo",
+       "name": "What is different?",
+       "col": 2,
+       "lane": 0
+      },
+      {
+       "art": "person",
+       "name": "You say yes",
+       "col": 3,
+       "lane": 0
+      },
+      {
+       "art": "box",
+       "name": "Saved",
+       "col": 4,
+       "lane": 0
+      }
+     ],
+     "links": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "steps": [
+      {
+       "at": 0,
+       "card": "A small repair",
+       "say": "The agent wants to repair something."
+      },
+      {
+       "at": 1,
+       "card": "2 lines",
+       "say": "It changes two lines. At least that is what it thinks."
+      },
+      {
+       "at": 2,
+       "card": "2 lines + 1 file",
+       "say": "Git shows what is really different. Oh, one more file!"
+      },
+      {
+       "at": 3,
+       "card": "Only the 2 lines",
+       "say": "You see it and say: only the two lines, please."
+      },
+      {
+       "at": 4,
+       "card": "Only the 2 lines",
+       "say": "And only then it is saved for good."
+      }
+     ]
+    }
+   }
+  ],
+  "shell-hardening": [
+   {
+    "pick": {
+     "q": "You make a list of ten forbidden commands. Is the agent safe now?",
+     "options": [
+      "Yes",
+      "No, there is always an eleventh"
+     ],
+     "right": 1,
+     "yes": "Yes. Better: a list of what is allowed.",
+     "no": "Did you think of all of them?"
+    }
+   }
+  ]
+ }
+}

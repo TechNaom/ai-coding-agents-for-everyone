@@ -1,0 +1,324 @@
+{
+ "links": {
+  "middle": [
+   "https://arxiv.org/abs/2307.03172",
+   "Lost in the Middle",
+   "Lost in the Middle: How Language Models Use Long Contexts",
+   "Liu and others, 2023"
+  ],
+  "promptguide": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview",
+   "Prompt engineering",
+   "Prompt engineering overview",
+   "Claude documentation"
+  ],
+  "nist": [
+   "https://www.nist.gov/itl/ai-risk-management-framework",
+   "AI Risk Management Framework",
+   "AI Risk Management Framework",
+   "NIST, the US standards institute"
+  ],
+  "adr": [
+   "https://adr.github.io/",
+   "Architectural Decision Records",
+   "Architectural Decision Records",
+   "ADR organisation on GitHub"
+  ],
+  "react": [
+   "https://arxiv.org/abs/2210.03629",
+   "ReAct",
+   "ReAct: Synergizing Reasoning and Acting in Language Models",
+   "Yao and others, 2022"
+  ],
+  "toolformer": [
+   "https://arxiv.org/abs/2302.04761",
+   "Toolformer",
+   "Toolformer: Language Models Can Teach Themselves to Use Tools",
+   "Schick and others, 2023"
+  ],
+  "cannotself": [
+   "https://arxiv.org/abs/2310.01798",
+   "Cannot Self-Correct Reasoning Yet",
+   "Large Language Models Cannot Self-Correct Reasoning Yet",
+   "Huang and others, 2023"
+  ],
+  "agentdojo": [
+   "https://arxiv.org/abs/2406.13352",
+   "AgentDojo",
+   "AgentDojo: testing attacks on agents and defences",
+   "Debenedetti and others, 2024"
+  ],
+  "mast": [
+   "https://arxiv.org/abs/2503.13657",
+   "Why Do Multi-Agent",
+   "Why Do Multi-Agent LLM Systems Fail?",
+   "Cemri and others, 2025"
+  ],
+  "schema": [
+   "https://json-schema.org/learn/getting-started-step-by-step",
+   "Creating your first schema",
+   "Creating your first schema",
+   "JSON Schema"
+  ],
+  "mcp": [
+   "https://modelcontextprotocol.io/docs/getting-started/intro",
+   "Model Context Protocol",
+   "What is the Model Context Protocol?",
+   "MCP documentation"
+  ],
+  "owasp": [
+   "https://genai.owasp.org/llm-top-10/",
+   "LLM",
+   "Top 10 risks for LLM applications",
+   "OWASP"
+  ],
+  "shades": [
+   "https://proceedings.mlr.press/v81/buolamwini18a.html",
+   "Gender Shades",
+   "Gender Shades",
+   "Buolamwini and Gebru, 2018"
+  ],
+  "actions": [
+   "https://docs.github.com/en/actions/get-started/quickstart",
+   "GitHub Actions",
+   "Quickstart for GitHub Actions",
+   "GitHub documentation"
+  ],
+  "swebench": [
+   "https://arxiv.org/abs/2310.06770",
+   "SWE-bench",
+   "SWE-bench: can a model solve real problems from GitHub?",
+   "Jimenez and others, 2023"
+  ],
+  "sweagent": [
+   "https://arxiv.org/abs/2405.15793",
+   "SWE-agent",
+   "SWE-agent: how the tools change what an agent can do",
+   "Yang and others, 2024"
+  ],
+  "copilot": [
+   "https://arxiv.org/abs/2302.06590",
+   "GitHub Copilot",
+   "The Impact of AI on Developer Productivity: Evidence from GitHub Copilot",
+   "Peng and others, 2023"
+  ],
+  "insecure": [
+   "https://arxiv.org/abs/2211.03622",
+   "Insecure Code",
+   "Do Users Write More Insecure Code with AI Assistants?",
+   "Perry and others, 2022"
+  ],
+  "packages": [
+   "https://arxiv.org/abs/2406.10279",
+   "Package Hallucinations",
+   "We Have a Package for You! About made-up packages",
+   "Spracklen and others, 2024"
+  ],
+  "review": [
+   "https://google.github.io/eng-practices/review/reviewer/looking-for.html",
+   "What to look for in a code review",
+   "What to look for in a code review",
+   "Google"
+  ],
+  "diffgit": [
+   "https://git-scm.com/docs/git-diff",
+   "git-diff",
+   "git diff, the original guide",
+   "Git"
+  ],
+  "ollama": [
+   "https://docs.ollama.com/capabilities/tool-calling",
+   "Tool calling",
+   "Tool calling",
+   "Ollama"
+  ],
+  "subprocess": [
+   "https://docs.python.org/3/library/subprocess.html",
+   "Subprocess management",
+   "subprocess, with its safety notes",
+   "Python"
+  ],
+  "dirpy": [
+   "https://docs.python.org/3/library/inspect.html",
+   "Inspect live objects",
+   "inspect: look at what really exists",
+   "Python"
+  ],
+  "ghsec": [
+   "https://docs.github.com/en/actions/reference/security/secure-use",
+   "Secure use",
+   "Secure use reference for GitHub Actions",
+   "GitHub"
+  ],
+  "bestprac": [
+   "https://code.claude.com/docs/en/best-practices",
+   "Best practices",
+   "Best practices for a coding agent",
+   "Anthropic"
+  ],
+  "sandbox": [
+   "https://docs.docker.com/engine/security/",
+   "security",
+   "Docker Engine security",
+   "Docker"
+  ],
+  "ctxeng": [
+   "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+   "context engineering",
+   "Effective context engineering for AI agents",
+   "Anthropic"
+  ]
+ },
+ "lessons": {
+  "01": [
+   [
+    "copilot",
+    "How much faster people were with suggestions, measured."
+   ],
+   [
+    "swebench",
+    "Whole tasks from real projects, not only the next line."
+   ],
+   [
+    "react",
+    "The paper behind the circle: think, do, look."
+   ]
+  ],
+  "02": [
+   [
+    "bestprac",
+    "How to give a coding agent a good task."
+   ],
+   [
+    "promptguide",
+    "Clear orders, with examples."
+   ]
+  ],
+  "03": [
+   [
+    "review",
+    "The list that a big company uses."
+   ],
+   [
+    "insecure",
+    "Why people trust AI code too much."
+   ]
+  ],
+  "04": [
+   [
+    "react",
+    "Think, do, look, in the original."
+   ],
+   [
+    "sweagent",
+    "The same circle, built for code."
+   ]
+  ],
+  "05": [
+   [
+    "mast",
+    "Typical ways to go wrong, sorted."
+   ],
+   [
+    "cannotself",
+    "Why the agent does not see its own mistake."
+   ],
+   [
+    "shades",
+    "How repeated tries make it worse or better."
+   ]
+  ],
+  "06": [
+   [
+    "middle",
+    "What stands in the middle is easily missed."
+   ],
+   [
+    "ctxeng",
+    "Only what is needed comes on the table."
+   ]
+  ],
+  "07": [
+   [
+    "ollama",
+    "The guide for tools with the free model."
+   ],
+   [
+    "toolformer",
+    "How models learn to use tools."
+   ]
+  ],
+  "08": [
+   [
+    "sweagent",
+    "Small, careful edit tools make a big difference."
+   ],
+   [
+    "diffgit",
+    "See what is really different."
+   ],
+   [
+    "subprocess",
+    "How to start a program safely."
+   ]
+  ],
+  "09": [
+   [
+    "mcp",
+    "The original rules of the plug."
+   ],
+   [
+    "schema",
+    "How a tool describes what it needs."
+   ]
+  ],
+  "10": [
+   [
+    "packages",
+    "How often made-up packages appear."
+   ],
+   [
+    "dirpy",
+    "Ask Python what really exists."
+   ]
+  ],
+  "11": [
+   [
+    "owasp",
+    "The ten great dangers, with advice."
+   ],
+   [
+    "sandbox",
+    "What a container protects, and what not."
+   ],
+   [
+    "agentdojo",
+    "Attacks on agents, tested."
+   ]
+  ],
+  "12": [
+   [
+    "ghsec",
+    "Secrets and rights on the server."
+   ],
+   [
+    "actions",
+    "How a job starts by itself."
+   ]
+  ],
+  "13": [
+   [
+    "adr",
+    "How to write down a decision."
+   ],
+   [
+    "nist",
+    "How organisations look at the risks of AI."
+   ],
+   [
+    "review",
+    "The basis for a good review."
+   ]
+  ]
+ }
+}

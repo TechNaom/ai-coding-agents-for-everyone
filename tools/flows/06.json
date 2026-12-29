@@ -1,0 +1,117 @@
+{
+ "page": "chapters/chapter-06-context-windows-and-codebase-scale-understanding/lesson.html",
+ "after": {
+  "context-window": [
+   {
+    "pick": {
+     "q": "The table is full of papers, and you put one more on it. What happens?",
+     "options": [
+      "The table grows",
+      "Something falls down"
+     ],
+     "right": 1,
+     "yes": "Yes. The AI's table has an edge too.",
+     "no": "Tables do not grow!"
+    }
+   }
+  ],
+  "degradation": [
+   {
+    "pick": {
+     "q": "At the start you said: \"Please no new packages.\" 60 messages later it takes one. Why?",
+     "options": [
+      "It wants to annoy you",
+      "Your sentence got lost in the crowd"
+     ],
+     "right": 1,
+     "yes": "Yes. So say important things again.",
+     "no": "It has no bad mood. But how much text came after that?"
+    }
+   }
+  ],
+  "codebase-scale": [
+   {
+    "flow": {
+     "title": "A huge project, a small table",
+     "stops": [
+      {
+       "art": "house",
+       "name": "900 files",
+       "col": 0,
+       "lane": 0
+      },
+      {
+       "art": "map",
+       "name": "The list of files",
+       "col": 1,
+       "lane": 0
+      },
+      {
+       "art": "star",
+       "name": "Search a word",
+       "col": 2,
+       "lane": 0
+      },
+      {
+       "art": "page",
+       "name": "3 files",
+       "col": 3,
+       "lane": 0
+      },
+      {
+       "art": "robot",
+       "name": "The AI",
+       "col": 4,
+       "lane": 0
+      }
+     ],
+     "links": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "steps": [
+      {
+       "at": 0,
+       "card": "900 files",
+       "say": "The project has 900 files. They will never fit on the table."
+      },
+      {
+       "at": 1,
+       "card": "Folders and names",
+       "say": "So first only the names, like a map."
+      },
+      {
+       "at": 2,
+       "card": "\"invoice\"",
+       "say": "Then it searches for one word: invoice."
+      },
+      {
+       "at": 3,
+       "card": "3 files",
+       "say": "It is only in three files."
+      },
+      {
+       "at": 4,
+       "card": "3 files",
+       "say": "Only these three come on the table. There is enough room to think."
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

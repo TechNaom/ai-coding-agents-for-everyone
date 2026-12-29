@@ -107,6 +107,9 @@ def git_status(workspace: str) -> str:
 
   <section id="what-is-mcp" class="subtopic">
     <h2>What MCP Actually Is, Briefly</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "Every phone had its own plug. What was the good idea?", "options": ["One plug for all", "More drawers"], "right": 0, "yes": "Yes. MCP is such a plug, for tools.", "no": "And where do you keep them all?"}</script></div>
+<!-- /moving pictures -->
     <p>
       This course's soft prerequisite, <code>mcp-for-everyone</code>,
       spends eight full chapters on the Model Context Protocol — what
@@ -178,6 +181,9 @@ def git_status(workspace: str) -> str:
 
   <section id="the-bridge" class="subtopic">
     <h2>The Real Integration Work: Bridging MCP Into TOOLS/dispatch_tool_call</h2>
+<!-- moving pictures -->
+<figure class="flow"><script type="application/json">{"title": "The interpreter between two worlds", "stops": [{"art": "house", "name": "A tool server", "col": 0, "lane": 0}, {"art": "page", "name": "Its list", "col": 1, "lane": 0}, {"art": "gear", "name": "The interpreter", "col": 2, "lane": 0}, {"art": "robot", "name": "Your agent", "col": 3, "lane": 0}], "links": [[0, 1], [1, 2], [2, 3], [3, 2], [2, 0, 1]], "steps": [{"at": 0, "card": "What can you do?", "say": "At the start your program asks the server: what can you do?"}, {"at": 1, "card": "5 tools", "say": "It gets a list of five tools."}, {"at": 2, "card": "5 tools", "say": "The interpreter writes it in the way that your agent knows."}, {"at": 3, "card": "5 tools", "say": "For the agent they look like its own tools."}, {"at": 2, "card": "Search \"date\"", "say": "When it wants one, the interpreter carries the wish back."}, {"at": 0, "card": "Search \"date\"", "say": "And the server does it. The circle of the agent stays the same."}], "tall": false}</script></figure>
+<!-- /moving pictures -->
     <p>
       Here's the part that isn't obvious from "MCP exposes tools" alone:
       this course's agent, since Chapter 7, is built against the plain
@@ -377,6 +383,9 @@ return f"error: unknown tool: {name}"     # unchanged from Chapter 8</code></pre
 
   <section id="trade-offs" class="subtopic">
     <h2>Honest Trade-Offs: When Hand-Rolled Is Still Right</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "You need one tiny tool, only for yourself. Do you build a whole server?", "options": ["Yes, always", "No, a small function is enough"], "right": 1, "yes": "Yes. The plug is worth it when many want to use the tool.", "no": "For one nail, a whole factory?"}</script></div>
+<!-- /moving pictures -->
     <p>
       MCP tools are not a strict upgrade over hand-rolled ones, and
       this chapter isn't claiming they are. Getting a tool from an MCP
@@ -574,6 +583,17 @@ return f"error: unknown tool: {name}"     # unchanged from Chapter 8</code></pre
     <span class="label">Interview questions (4 levels)</span>
     See <a href="interview-questions.html">Chapter 9 interview questions</a>.
   </div>
+
+<!-- sources -->
+<section class="sources" id="sources">
+  <h2>Where this comes from</h2>
+  <p>Original papers and official guides. Read one when you want to know more.</p>
+  <ul>
+    <li><a href="https://modelcontextprotocol.io/docs/getting-started/intro">What is the Model Context Protocol?</a> <span>MCP documentation</span><br>The original rules of the plug.</li>
+    <li><a href="https://json-schema.org/learn/getting-started-step-by-step">Creating your first schema</a> <span>JSON Schema</span><br>How a tool describes what it needs.</li>
+  </ul>
+</section>
+<!-- /sources -->
 
   <div class="chapter-nav">
     <a href="../../index.html">&larr; All Chapters</a>

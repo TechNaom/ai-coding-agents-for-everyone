@@ -91,6 +91,9 @@
 
   <section id="section-1" class="subtopic">
     <h2>The Confirm Flag That Doesn't Confirm Anything</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "The agent writes itself: \"The user said yes.\" Does that count?", "options": ["Yes, it is written there", "No, you have to say it yourself"], "right": 1, "yes": "Yes. The yes must come from outside.", "no": "Who wrote that sentence?"}</script></div>
+<!-- /moving pictures -->
     <p>
       It's worth being precise about exactly why Chapter 8's sketch
       fails, because the fix only makes sense once the failure is
@@ -141,6 +144,9 @@
 
   <section id="section-2" class="subtopic">
     <h2>A Real Permission-Scope System</h2>
+<!-- moving pictures -->
+<figure class="flow"><script type="application/json">{"title": "Three doors", "stops": [{"art": "robot", "name": "A wish", "col": 0, "lane": 0}, {"art": "lock", "name": "The rule book", "col": 1, "lane": 0}, {"art": "yes", "name": "Allowed", "col": 2, "lane": 0}, {"art": "person", "name": "Ask a person", "col": 2, "lane": 1}, {"art": "no", "name": "Never", "col": 2, "lane": 2}], "links": [[0, 1], [1, 2], [1, 3], [1, 4]], "steps": [{"at": 0, "card": "Send the code", "say": "The agent wants to do something."}, {"at": null, "card": "", "say": "The rule book belongs to you. The agent cannot change it.", "lit": [1]}, {"at": null, "card": "", "say": "Door 1: reading a file. Always allowed.", "lit": [1, 2]}, {"at": null, "card": "", "say": "Door 3: deleting everything. Never, not even with a kind request.", "lit": [1, 4]}, {"at": 1, "card": "Send the code", "say": "And sending the code away?"}, {"at": 3, "card": "Send the code", "say": "Door 2: a real person has to say yes."}], "tall": true}</script></figure>
+<!-- /moving pictures -->
     <p>
       The design is three tiers, checked against a policy the harness
       owns completely, before <code>dispatch_tool_call</code> ever
@@ -310,6 +316,9 @@ def check_permission(name):
 
   <section id="section-3" class="subtopic">
     <h2>Sandboxing, Honestly Scoped</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "Children play with sand. Where is it best?", "options": ["In the living room", "In a sandbox"], "right": 1, "yes": "Yes. That is what the safe place for an agent is called too.", "no": "And who cleans up afterwards?"}</script></div>
+<!-- /moving pictures -->
     <p>
       Chapter 8 named real isolation — "a container, a VM, a filesystem
       genuinely inaccessible outside the workspace regardless of what
@@ -420,6 +429,9 @@ def _restricted_env():
 
   <section id="section-4" class="subtopic">
     <h2>A Concrete Threat Model for "Destructive"</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "What is worse: a wrong text in a draft, or a deleted database?", "options": ["The deleted database", "The wrong text"], "right": 0, "yes": "Yes. Ask: can I undo it? And whom does it hurt?", "no": "You can correct a text. And the other one?"}</script></div>
+<!-- /moving pictures -->
     <p>
       Chapter 8's denylist named a handful of specific dangerous
       patterns. That's a list, not a model — it doesn't say what makes
@@ -644,6 +656,18 @@ git_commit
     <span class="label">Interview questions (4 levels)</span>
     See <a href="interview-questions.html">Chapter 11 interview questions</a>.
   </div>
+
+<!-- sources -->
+<section class="sources" id="sources">
+  <h2>Where this comes from</h2>
+  <p>Original papers and official guides. Read one when you want to know more.</p>
+  <ul>
+    <li><a href="https://genai.owasp.org/llm-top-10/">Top 10 risks for LLM applications</a> <span>OWASP</span><br>The ten great dangers, with advice.</li>
+    <li><a href="https://docs.docker.com/engine/security/">Docker Engine security</a> <span>Docker</span><br>What a container protects, and what not.</li>
+    <li><a href="https://arxiv.org/abs/2406.13352">AgentDojo: testing attacks on agents and defences</a> <span>Debenedetti and others, 2024</span><br>Attacks on agents, tested.</li>
+  </ul>
+</section>
+<!-- /sources -->
 
   <div class="chapter-nav">
     <a href="../../index.html">&larr; All Chapters</a>

@@ -139,6 +139,9 @@
 
   <section id="tool-calls" class="subtopic">
     <h2>Inside One Iteration: What a Tool Call and a Tool Result Actually Are</h2>
+<!-- moving pictures -->
+<figure class="flow"><script type="application/json">{"title": "What really happens when it \"does\" something", "stops": [{"art": "robot", "name": "The AI", "col": 0, "lane": 0}, {"art": "mail", "name": "A note", "col": 1, "lane": 0}, {"art": "gear", "name": "Your program", "col": 2, "lane": 0}, {"art": "page", "name": "The file", "col": 3, "lane": 0}, {"art": "photo", "name": "What came back", "col": 1, "lane": 1}], "links": [[0, 1], [1, 2], [2, 3], [2, 4], [3, 2], [4, 0]], "steps": [{"at": 0, "card": "I want date.py", "say": "The AI wants to see a file. It cannot open it itself."}, {"at": 1, "card": "read: date.py", "say": "So it writes a note: read, date.py."}, {"at": 2, "card": "read: date.py", "say": "Your program reads the note."}, {"at": 3, "card": "40 lines", "say": "It opens the file."}, {"at": 2, "card": "40 lines", "say": "It takes the text."}, {"at": 4, "card": "40 lines", "say": "And puts it into the talk."}, {"at": 0, "card": "40 lines", "say": "Now the AI can see it. It only wrote, your program did the work."}], "tall": true}</script></figure>
+<!-- /moving pictures -->
     <p>
       Chapter 1 named "act" as the step with no autocomplete equivalent
       — a real effect, not a text prediction a human has to apply. Here
@@ -254,6 +257,9 @@ exactly the shape of a hallucinated argument.</code></pre>
 
   <section id="termination" class="subtopic">
     <h2>Why the Loop Stops When It Does</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "When does the agent stop by itself?", "options": ["When it asks for no more tool", "When it is evening"], "right": 0, "yes": "Yes. And there is a limit for the rounds, just in case.", "no": "Does it look at the clock?"}</script></div>
+<!-- /moving pictures -->
     <p>
       A loop that only ever added more turns forever would be useless —
       so every real agent implementation has more than one way for it
@@ -326,6 +332,9 @@ exactly the shape of a hallucinated argument.</code></pre>
 
   <section id="replanning" class="subtopic">
     <h2>Planning Once vs. Re-Planning After Every Observation</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "You walk to the shop. The bridge is closed. What do you do?", "options": ["Walk on, that was the plan", "Look for another way"], "right": 1, "yes": "Yes. After each look the agent may change its plan.", "no": "Into the river?"}</script></div>
+<!-- /moving pictures -->
     <p>
       Chapter 1 described "plan" as picking the next concrete step, not
       the whole solution up front — worth making explicit now, because
@@ -493,6 +502,17 @@ Reactive re-planning style (no persisted plan object):
     <span class="label">Interview questions (4 levels)</span>
     See <a href="interview-questions.html">Chapter 4 interview questions</a>.
   </div>
+
+<!-- sources -->
+<section class="sources" id="sources">
+  <h2>Where this comes from</h2>
+  <p>Original papers and official guides. Read one when you want to know more.</p>
+  <ul>
+    <li><a href="https://arxiv.org/abs/2210.03629">ReAct: Synergizing Reasoning and Acting in Language Models</a> <span>Yao and others, 2022</span><br>Think, do, look, in the original.</li>
+    <li><a href="https://arxiv.org/abs/2405.15793">SWE-agent: how the tools change what an agent can do</a> <span>Yang and others, 2024</span><br>The same circle, built for code.</li>
+  </ul>
+</section>
+<!-- /sources -->
 
   <div class="chapter-nav">
     <a href="../../index.html">&larr; All Chapters</a>

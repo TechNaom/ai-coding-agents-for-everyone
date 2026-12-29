@@ -181,6 +181,9 @@ client = OpenAI(base_url="http://localhost:11434/v1", api_key="ollama")
 
   <section id="tools" class="subtopic">
     <h2>The Tools: read_file, write_file, run_shell_command</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "The agent has three tools: read, write, start a program. How does it know when to take which?", "options": ["From the short text beside each one", "By magic"], "right": 0, "yes": "Yes. So write these texts clearly.", "no": "What does it see of the tool?"}</script></div>
+<!-- /moving pictures -->
     <p>
       Chapter 4 explained that a tool is described to the model as a
       name, a plain-language description, and a schema for its
@@ -299,6 +302,9 @@ def run_shell_command(command):
 
   <section id="loop" class="subtopic">
     <h2>The Loop: Calling the Model, Dispatching, Repeating</h2>
+<!-- moving pictures -->
+<figure class="flow"><script type="application/json">{"title": "Your own small agent", "stops": [{"art": "person", "name": "A task", "col": 0, "lane": 0}, {"art": "robot", "name": "Ask the model", "col": 1, "lane": 0}, {"art": "question", "name": "Does it want a tool?", "col": 2, "lane": 0}, {"art": "gear", "name": "Do it", "col": 2, "lane": 1}, {"art": "cup", "name": "The answer", "col": 3, "lane": 0}], "links": [[0, 1], [1, 2], [2, 3], [3, 1], [2, 4]], "steps": [{"at": 0, "card": "Write hello.txt", "say": "You say: write a file with hello in it."}, {"at": 1, "card": "Write hello.txt", "say": "Your program asks the model."}, {"at": 2, "card": "write: hello.txt", "say": "Does the answer contain a wish for a tool? Yes!"}, {"at": 3, "card": "write: hello.txt", "say": "So your program writes the file."}, {"at": 1, "card": "File is there", "say": "And tells the model: it is there."}, {"at": 2, "card": "All done", "say": "A wish for a tool? No."}, {"at": 4, "card": "hello.txt is ready", "say": "Then this is the answer. The whole agent is only this circle."}], "tall": true}</script></figure>
+<!-- /moving pictures -->
     <p>
       Everything above is inert until something calls the model, reads
       what it produced, and — if it's a tool call — actually runs the
@@ -440,6 +446,9 @@ The files in the current workspace directory are: hello.txt</code></pre>
 
   <section id="reliability" class="subtopic">
     <h2>A Small Model's Tool Calls Aren't Always Clean — Defend Against That</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "The small model asks for a tool and forgets the name of the file. What should your program do?", "options": ["Break down", "Say kindly what is missing"], "right": 1, "yes": "Yes. Then it can do it better in the next round.", "no": "Because of one forgotten word?"}</script></div>
+<!-- /moving pictures -->
     <p>
       Here's an honest finding from testing this exact chapter's code,
       not a hypothetical: on one run, <code>llama3.2</code> produced a
@@ -713,6 +722,17 @@ The files in the current workspace directory are: hello.txt</code></pre>
     <span class="label">Interview questions (4 levels)</span>
     See <a href="interview-questions.html">Chapter 7 interview questions</a>.
   </div>
+
+<!-- sources -->
+<section class="sources" id="sources">
+  <h2>Where this comes from</h2>
+  <p>Original papers and official guides. Read one when you want to know more.</p>
+  <ul>
+    <li><a href="https://docs.ollama.com/capabilities/tool-calling">Tool calling</a> <span>Ollama</span><br>The guide for tools with the free model.</li>
+    <li><a href="https://arxiv.org/abs/2302.04761">Toolformer: Language Models Can Teach Themselves to Use Tools</a> <span>Schick and others, 2023</span><br>How models learn to use tools.</li>
+  </ul>
+</section>
+<!-- /sources -->
 
   <div class="chapter-nav">
     <a href="../../index.html">&larr; All Chapters</a>

@@ -136,6 +136,9 @@
 
   <section id="context-window" class="subtopic">
     <h2>What a Context Window Actually Is</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "The table is full of papers, and you put one more on it. What happens?", "options": ["The table grows", "Something falls down"], "right": 1, "yes": "Yes. The AI's table has an edge too.", "no": "Tables do not grow!"}</script></div>
+<!-- /moving pictures -->
     <p>
       A context window is a hard ceiling on how much text a single
       model call can take as input, measured in tokens — small chunks
@@ -194,6 +197,9 @@
 
   <section id="degradation" class="subtopic">
     <h2>Why "Forgetting" Happens Long Before the Hard Limit</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "At the start you said: \"Please no new packages.\" 60 messages later it takes one. Why?", "options": ["It wants to annoy you", "Your sentence got lost in the crowd"], "right": 1, "yes": "Yes. So say important things again.", "no": "It has no bad mood. But how much text came after that?"}</script></div>
+<!-- /moving pictures -->
     <p>
       Turn 3's instruction was never deleted from the hook's transcript.
       It's not a hard-limit story — the whole conversation at turn 68
@@ -262,6 +268,9 @@
 
   <section id="codebase-scale" class="subtopic">
     <h2>Why This Specifically Limits Codebase-Scale Understanding</h2>
+<!-- moving pictures -->
+<figure class="flow"><script type="application/json">{"title": "A huge project, a small table", "stops": [{"art": "house", "name": "900 files", "col": 0, "lane": 0}, {"art": "map", "name": "The list of files", "col": 1, "lane": 0}, {"art": "star", "name": "Search a word", "col": 2, "lane": 0}, {"art": "page", "name": "3 files", "col": 3, "lane": 0}, {"art": "robot", "name": "The AI", "col": 4, "lane": 0}], "links": [[0, 1], [1, 2], [2, 3], [3, 4]], "steps": [{"at": 0, "card": "900 files", "say": "The project has 900 files. They will never fit on the table."}, {"at": 1, "card": "Folders and names", "say": "So first only the names, like a map."}, {"at": 2, "card": "\"invoice\"", "say": "Then it searches for one word: invoice."}, {"at": 3, "card": "3 files", "say": "It is only in three files."}, {"at": 4, "card": "3 files", "say": "Only these three come on the table. There is enough room to think."}]}</script></figure>
+<!-- /moving pictures -->
     <p>
       Everything above is about one conversation, but the same
       constraint applies with even more force to the codebase itself.
@@ -518,6 +527,17 @@ An agent, first turn of a fresh session, same task:
     <span class="label">Interview questions (4 levels)</span>
     See <a href="interview-questions.html">Chapter 6 interview questions</a>.
   </div>
+
+<!-- sources -->
+<section class="sources" id="sources">
+  <h2>Where this comes from</h2>
+  <p>Original papers and official guides. Read one when you want to know more.</p>
+  <ul>
+    <li><a href="https://arxiv.org/abs/2307.03172">Lost in the Middle: How Language Models Use Long Contexts</a> <span>Liu and others, 2023</span><br>What stands in the middle is easily missed.</li>
+    <li><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a> <span>Anthropic</span><br>Only what is needed comes on the table.</li>
+  </ul>
+</section>
+<!-- /sources -->
 
   <div class="chapter-nav">
     <a href="../../index.html">&larr; All Chapters</a>

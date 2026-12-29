@@ -34,7 +34,10 @@
     // the move that brought the card here: the last step that stood at another stop
     const from = (i) => { const to = f.steps[i].at; if (to == null) return null; for (let k = i - 1; k >= 0; k--) { const a = f.steps[k].at; if (a != null && a !== to) return a; } return null; };
     const name = (i, s) => (s.names || {})[i] || f.stops[i].name;
-    const place = (s) => { const c = s.col || 0, l = s.lane || 0; return phone.matches ? [l * (f.tall ? 440 : 340), c * 400] : [c * step, l * (f.tall ? 400 : 310)]; };
+    // on a phone a third lane would make everything tiny, so it goes one row lower, between the first two
+    const wideCols = new Set(f.stops.filter((s) => (s.lane || 0) > 1).map((s) => s.col || 0));
+    const row = (c, l) => c + [...wideCols].filter((w) => w < c).length + (l > 1 ? 1 : 0);
+    const place = (s) => { const c = s.col || 0, l = s.lane || 0, w = f.tall ? 440 : 340; return phone.matches ? [l > 1 ? w / 2 : l * w, row(c, l) * 400] : [c * step, l * (f.tall ? 400 : 310)]; };
 
     function draw() {
       const at = f.stops.map(place), xs = at.map((p) => p[0]), ys = at.map((p) => p[1]);

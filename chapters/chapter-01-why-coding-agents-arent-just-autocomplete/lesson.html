@@ -84,6 +84,9 @@
 
   <section id="autocomplete-ceiling" class="subtopic">
     <h2>Where Autocomplete's Ceiling Actually Is</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "Your phone suggests the next word. Can it also write the whole letter and post it?", "options": ["Yes", "No, only the next word"], "right": 1, "yes": "Yes. A coding agent does the whole job, step by step.", "no": "Who presses \"send\"?"}</script></div>
+<!-- /moving pictures -->
     <p>
       This isn't a knock on autocomplete-style tools — GitHub Copilot's
       original inline suggestions and IDE features like IntelliSense are
@@ -120,6 +123,9 @@
 
   <section id="the-loop" class="subtopic">
     <h2>The Plan / Act / Observe / Repeat Loop</h2>
+<!-- moving pictures -->
+<figure class="flow"><script type="application/json">{"title": "How a coding agent works", "stops": [{"art": "person", "name": "Repair this, please", "col": 0, "lane": 0}, {"art": "robot", "name": "Think", "col": 1, "lane": 0}, {"art": "gear", "name": "Do", "col": 2, "lane": 1}, {"art": "photo", "name": "Look", "col": 1, "lane": 1}, {"art": "yes", "name": "Done", "col": 2, "lane": 0}], "links": [[0, 1], [1, 2], [2, 3], [3, 1], [1, 4]], "steps": [{"at": 0, "card": "The date is wrong", "say": "You say: the date on the page is wrong."}, {"at": 1, "card": "Where is the date?", "say": "The agent thinks: where is the date made?"}, {"at": 2, "card": "Open date.py", "say": "It opens the file."}, {"at": 3, "card": "Day and month swapped", "say": "It looks: the day and the month are swapped!"}, {"at": 1, "card": "Swap them back", "say": "It thinks again: I'll swap them back."}, {"at": 2, "card": "Change + test", "say": "It changes the line and runs the test."}, {"at": 3, "card": "The test is green", "say": "It looks: green."}, {"at": 1, "card": "The test is green", "say": "Is something still missing? No."}, {"at": 4, "card": "The date is right", "say": "Done. That was the same circle, twice."}], "tall": true}</script></figure>
+<!-- /moving pictures -->
     <p>
       What actually happened during Developer B's afternoon wasn't one
       big prediction — it was a sequence of small, deliberate cycles.
@@ -184,6 +190,9 @@ Coding agent (plan / act / observe / repeat):
 
   <section id="autonomy" class="subtopic">
     <h2>What "Autonomy" Actually Buys You (and Costs You)</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "The agent works alone for an hour. What do you have to do afterwards?", "options": ["Nothing", "Look at what it did"], "right": 1, "yes": "Yes. The more it does alone, the more you have to look.", "no": "And if it was on the wrong road for an hour?"}</script></div>
+<!-- /moving pictures -->
     <p>
       "Autonomy" here has a specific, narrow meaning worth being precise
       about: the agent can complete several plan/act/observe cycles in a
@@ -289,6 +298,18 @@ def _validate_headers(headers):
     <span class="label">Interview questions (4 levels)</span>
     See <a href="interview-questions.html">Chapter 1 interview questions</a>.
   </div>
+
+<!-- sources -->
+<section class="sources" id="sources">
+  <h2>Where this comes from</h2>
+  <p>Original papers and official guides. Read one when you want to know more.</p>
+  <ul>
+    <li><a href="https://arxiv.org/abs/2302.06590">The Impact of AI on Developer Productivity: Evidence from GitHub Copilot</a> <span>Peng and others, 2023</span><br>How much faster people were with suggestions, measured.</li>
+    <li><a href="https://arxiv.org/abs/2310.06770">SWE-bench: can a model solve real problems from GitHub?</a> <span>Jimenez and others, 2023</span><br>Whole tasks from real projects, not only the next line.</li>
+    <li><a href="https://arxiv.org/abs/2210.03629">ReAct: Synergizing Reasoning and Acting in Language Models</a> <span>Yao and others, 2022</span><br>The paper behind the circle: think, do, look.</li>
+  </ul>
+</section>
+<!-- /sources -->
 
   <div class="chapter-nav">
     <a href="../../index.html">&larr; All Chapters</a>

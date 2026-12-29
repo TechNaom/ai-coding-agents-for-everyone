@@ -114,6 +114,9 @@
 
   <section id="hallucinated-apis" class="subtopic">
     <h2>Hallucinated APIs: a Plausible Call That Isn't Real</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "The code calls list.sort_nicely(). It looks good. What do you do?", "options": ["Trust it, it looks good", "Look if it exists"], "right": 1, "yes": "Yes. It does not exist! Made-up names always look good.", "no": "Have you ever seen it before?"}</script></div>
+<!-- /moving pictures -->
     <p>
       A hallucinated API is a function, method, or argument that a
       model calls with complete syntactic confidence, formatted
@@ -206,6 +209,9 @@ msg.set_content("See attached report.").add_attachment(
 
   <section id="catching-hallucinations" class="subtopic">
     <h2>Catching a Hallucinated API, Mechanically</h2>
+<!-- moving pictures -->
+<figure class="flow"><script type="application/json">{"title": "Does this command exist?", "stops": [{"art": "page", "name": "New code", "col": 0, "lane": 0}, {"art": "star", "name": "Take each name", "col": 1, "lane": 0}, {"art": "book", "name": "Ask Python", "col": 2, "lane": 0}, {"art": "yes", "name": "It is there", "col": 3, "lane": 0}, {"art": "no", "name": "Made up", "col": 2, "lane": 1}], "links": [[0, 1], [1, 2], [2, 3], [2, 4], [4, 0]], "steps": [{"at": 0, "card": "sort_nicely()", "say": "The agent has written new code."}, {"at": 1, "card": "sort_nicely()", "say": "Take every command that you don't know."}, {"at": 2, "card": "sort_nicely()", "say": "Do not ask the AI, ask Python itself: do you have that?"}, {"at": 4, "card": "sort_nicely()", "say": "No! It was made up."}, {"at": 0, "card": "sort()", "say": "So back, and take the real one: sort()."}, {"at": null, "card": "", "say": "This check is quick, and it does not get tired.", "lit": [1, 2, 3]}], "tall": true}</script></figure>
+<!-- /moving pictures -->
     <p>
       "Does this look right" is exactly the check a hallucinated API
       is built to survive — the whole reason it's dangerous is that it
@@ -300,6 +306,9 @@ True</code></pre>
 
   <section id="logical-bugs" class="subtopic">
     <h2>Logical Bugs: Correct API, Wrong Logic</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "Free delivery from 500 on. The code says: more than 500. Somebody buys for exactly 500. What happens?", "options": ["Free delivery", "They have to pay"], "right": 1, "yes": "Yes. All the commands are real, only the thought is wrong.", "no": "Is 500 more than 500?"}</script></div>
+<!-- /moving pictures -->
     <p>
       Not every wrong line is a hallucination. A logical bug uses
       real, correctly-spelled, correctly-called functions and methods
@@ -553,6 +562,17 @@ def filter_week(records, as_of):
     <span class="label">Interview questions (4 levels)</span>
     See <a href="interview-questions.html">Chapter 10 interview questions</a>.
   </div>
+
+<!-- sources -->
+<section class="sources" id="sources">
+  <h2>Where this comes from</h2>
+  <p>Original papers and official guides. Read one when you want to know more.</p>
+  <ul>
+    <li><a href="https://arxiv.org/abs/2406.10279">We Have a Package for You! About made-up packages</a> <span>Spracklen and others, 2024</span><br>How often made-up packages appear.</li>
+    <li><a href="https://docs.python.org/3/library/inspect.html">inspect: look at what really exists</a> <span>Python</span><br>Ask Python what really exists.</li>
+  </ul>
+</section>
+<!-- /sources -->
 
   <div class="chapter-nav">
     <a href="../../index.html">&larr; All Chapters</a>

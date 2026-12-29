@@ -1,0 +1,131 @@
+{
+ "page": "chapters/chapter-13-capstone-design-an-agent-workflow-for-a-real-team/lesson.html",
+ "after": {
+  "section-scope": [
+   {
+    "pick": {
+     "q": "The team wants one agent for everything. What do you say?",
+     "options": [
+      "Good, one for everything",
+      "Two: one that reads, one that repairs"
+     ],
+     "right": 1,
+     "yes": "Yes. Then each one gets only what it needs.",
+     "no": "Does the reader need the key for repairs?"
+    }
+   }
+  ],
+  "section-audit": [
+   {
+    "flow": {
+     "title": "Who did that?",
+     "stops": [
+      {
+       "art": "robot",
+       "name": "The agent",
+       "col": 0,
+       "lane": 0
+      },
+      {
+       "art": "star",
+       "name": "For whom?",
+       "col": 1,
+       "lane": 0
+      },
+      {
+       "art": "lock",
+       "name": "The gate",
+       "col": 2,
+       "lane": 0
+      },
+      {
+       "art": "gear",
+       "name": "It does it",
+       "col": 3,
+       "lane": 0
+      },
+      {
+       "art": "book",
+       "name": "The diary",
+       "col": 4,
+       "lane": 0
+      }
+     ],
+     "links": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "steps": [
+      {
+       "at": 0,
+       "card": "Change line 12",
+       "say": "The agent wants to change a line."
+      },
+      {
+       "at": 1,
+       "card": "Line 12, for Asha",
+       "say": "First: for whom is it working? For Asha."
+      },
+      {
+       "at": 2,
+       "card": "Line 12, for Asha",
+       "say": "The gate says yes."
+      },
+      {
+       "at": 3,
+       "card": "Line 12, for Asha",
+       "say": "It is done."
+      },
+      {
+       "at": 4,
+       "card": "Agent, for Asha, 10:14",
+       "say": "In the diary stands who, for whom, what and when. Nobody can rub it out."
+      }
+     ]
+    }
+   }
+  ],
+  "section-failure": [
+   {
+    "pick": {
+     "q": "An agent makes a mistake and nobody sees it. In a bank, is that only a small bug?",
+     "options": [
+      "Yes",
+      "No, it has to be reported"
+     ],
+     "right": 1,
+     "yes": "Yes. So the agent must be loud when something goes wrong.",
+     "no": "It was other people's money."
+    }
+   }
+  ],
+  "section-adr": [
+   {
+    "pick": {
+     "q": "In a year somebody asks: \"Why did you do it like this?\" What helps?",
+     "options": [
+      "A good memory",
+      "A page with the reason"
+     ],
+     "right": 1,
+     "yes": "Yes. Three lines are enough.",
+     "no": "Will you still know it then?"
+    }
+   }
+  ]
+ }
+}

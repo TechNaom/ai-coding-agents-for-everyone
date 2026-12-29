@@ -1,0 +1,132 @@
+{
+ "page": "chapters/chapter-10-detecting-hallucinated-apis-and-logical-bugs/lesson.html",
+ "after": {
+  "hallucinated-apis": [
+   {
+    "pick": {
+     "q": "The code calls list.sort_nicely(). It looks good. What do you do?",
+     "options": [
+      "Trust it, it looks good",
+      "Look if it exists"
+     ],
+     "right": 1,
+     "yes": "Yes. It does not exist! Made-up names always look good.",
+     "no": "Have you ever seen it before?"
+    }
+   }
+  ],
+  "catching-hallucinations": [
+   {
+    "flow": {
+     "title": "Does this command exist?",
+     "stops": [
+      {
+       "art": "page",
+       "name": "New code",
+       "col": 0,
+       "lane": 0
+      },
+      {
+       "art": "star",
+       "name": "Take each name",
+       "col": 1,
+       "lane": 0
+      },
+      {
+       "art": "book",
+       "name": "Ask Python",
+       "col": 2,
+       "lane": 0
+      },
+      {
+       "art": "yes",
+       "name": "It is there",
+       "col": 3,
+       "lane": 0
+      },
+      {
+       "art": "no",
+       "name": "Made up",
+       "col": 2,
+       "lane": 1
+      }
+     ],
+     "links": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       4,
+       0
+      ]
+     ],
+     "steps": [
+      {
+       "at": 0,
+       "card": "sort_nicely()",
+       "say": "The agent has written new code."
+      },
+      {
+       "at": 1,
+       "card": "sort_nicely()",
+       "say": "Take every command that you don't know."
+      },
+      {
+       "at": 2,
+       "card": "sort_nicely()",
+       "say": "Do not ask the AI, ask Python itself: do you have that?"
+      },
+      {
+       "at": 4,
+       "card": "sort_nicely()",
+       "say": "No! It was made up."
+      },
+      {
+       "at": 0,
+       "card": "sort()",
+       "say": "So back, and take the real one: sort()."
+      },
+      {
+       "at": null,
+       "card": "",
+       "say": "This check is quick, and it does not get tired.",
+       "lit": [
+        1,
+        2,
+        3
+       ]
+      }
+     ],
+     "tall": true
+    }
+   }
+  ],
+  "logical-bugs": [
+   {
+    "pick": {
+     "q": "Free delivery from 500 on. The code says: more than 500. Somebody buys for exactly 500. What happens?",
+     "options": [
+      "Free delivery",
+      "They have to pay"
+     ],
+     "right": 1,
+     "yes": "Yes. All the commands are real, only the thought is wrong.",
+     "no": "Is 500 more than 500?"
+    }
+   }
+  ]
+ }
+}

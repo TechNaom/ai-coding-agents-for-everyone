@@ -96,6 +96,9 @@
 
   <section id="section-scope" class="subtopic">
     <h2>Which Use Case Fits: A Hybrid, Not a Single Agent</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "The team wants one agent for everything. What do you say?", "options": ["Good, one for everything", "Two: one that reads, one that repairs"], "right": 1, "yes": "Yes. Then each one gets only what it needs.", "no": "Does the reader need the key for repairs?"}</script></div>
+<!-- /moving pictures -->
     <p>
       Chapter 12 named two CI use cases and was honest that they aren't
       equally hard: a PR review bot is entirely read-only and needed
@@ -250,6 +253,9 @@ def git_commit(message, actor=None):
 
   <section id="section-audit" class="subtopic">
     <h2>Audit Trail and Attribution</h2>
+<!-- moving pictures -->
+<figure class="flow"><script type="application/json">{"title": "Who did that?", "stops": [{"art": "robot", "name": "The agent", "col": 0, "lane": 0}, {"art": "star", "name": "For whom?", "col": 1, "lane": 0}, {"art": "lock", "name": "The gate", "col": 2, "lane": 0}, {"art": "gear", "name": "It does it", "col": 3, "lane": 0}, {"art": "book", "name": "The diary", "col": 4, "lane": 0}], "links": [[0, 1], [1, 2], [2, 3], [3, 4]], "steps": [{"at": 0, "card": "Change line 12", "say": "The agent wants to change a line."}, {"at": 1, "card": "Line 12, for Asha", "say": "First: for whom is it working? For Asha."}, {"at": 2, "card": "Line 12, for Asha", "say": "The gate says yes."}, {"at": 3, "card": "Line 12, for Asha", "say": "It is done."}, {"at": 4, "card": "Agent, for Asha, 10:14", "say": "In the diary stands who, for whom, what and when. Nobody can rub it out."}]}</script></figure>
+<!-- /moving pictures -->
     <p>
       Chapters 11-12 never needed to answer "who is accountable for
       this specific action" — a permission check answers "was this
@@ -384,6 +390,9 @@ NOT JUST ANY ENGINEER:
 
   <section id="section-failure" class="subtopic">
     <h2>Failure Modes When a Silent Failure Is a Compliance Event</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "An agent makes a mistake and nobody sees it. In a bank, is that only a small bug?", "options": ["Yes", "No, it has to be reported"], "right": 1, "yes": "Yes. So the agent must be loud when something goes wrong.", "no": "It was other people's money."}</script></div>
+<!-- /moving pictures -->
     <p>
       Chapter 5 named four failure modes in the abstract: looping,
       stalling, going off the rails, and premature "done." Chapter 12
@@ -440,6 +449,9 @@ NOT JUST ANY ENGINEER:
 
   <section id="section-adr" class="subtopic">
     <h2>ADR Practice</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "In a year somebody asks: \"Why did you do it like this?\" What helps?", "options": ["A good memory", "A page with the reason"], "right": 1, "yes": "Yes. Three lines are enough.", "no": "Will you still know it then?"}</script></div>
+<!-- /moving pictures -->
     <p>
       Three of this design's genuinely contestable decisions are
       written up as real Architecture Decision Records, following
@@ -601,6 +613,18 @@ NOT JUST ANY ENGINEER:
     <span class="label">Interview questions (4 levels)</span>
     See <a href="interview-questions.html">Chapter 13 interview questions</a>.
   </div>
+
+<!-- sources -->
+<section class="sources" id="sources">
+  <h2>Where this comes from</h2>
+  <p>Original papers and official guides. Read one when you want to know more.</p>
+  <ul>
+    <li><a href="https://adr.github.io/">Architectural Decision Records</a> <span>ADR organisation on GitHub</span><br>How to write down a decision.</li>
+    <li><a href="https://www.nist.gov/itl/ai-risk-management-framework">AI Risk Management Framework</a> <span>NIST, the US standards institute</span><br>How organisations look at the risks of AI.</li>
+    <li><a href="https://google.github.io/eng-practices/review/reviewer/looking-for.html">What to look for in a code review</a> <span>Google</span><br>The basis for a good review.</li>
+  </ul>
+</section>
+<!-- /sources -->
 
   <div class="chapter-nav">
     <a href="../../index.html">&larr; All Chapters</a>

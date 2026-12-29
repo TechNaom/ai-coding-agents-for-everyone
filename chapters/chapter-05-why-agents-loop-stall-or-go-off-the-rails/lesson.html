@@ -123,6 +123,9 @@ Turn 9 (tool_result):
 
   <section id="looping" class="subtopic">
     <h2>Looping and Thrashing: the Failure Becomes Part of "Normal"</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "The key does not fit. You try it once more, and once more, ten times. Does that help?", "options": ["Yes", "No, try something else"], "right": 1, "yes": "Yes. Tell this to the agent as well.", "no": "Has the key changed?"}</script></div>
+<!-- /moving pictures -->
     <p>
       Chapter 4 established that every turn is a prediction over the
       <em>entire</em> conversation so far, including every prior tool
@@ -215,6 +218,9 @@ Turn 8: grep_codebase("calculate_total")
 
   <section id="rails" class="subtopic">
     <h2>Going Off the Rails: a Wrong Inference Becomes Fact</h2>
+<!-- moving pictures -->
+<figure class="flow"><script type="application/json">{"title": "One wrong step, and all the others follow", "stops": [{"art": "bulb", "name": "A guess", "col": 0, "lane": 0}, {"art": "page", "name": "It is written down", "col": 1, "lane": 0}, {"art": "robot", "name": "It believes it", "col": 2, "lane": 0}, {"art": "no", "name": "Three wrong files", "col": 3, "lane": 0}, {"art": "person", "name": "You look early", "col": 1, "lane": 1}, {"art": "yes", "name": "Back on the road", "col": 2, "lane": 1}], "links": [[0, 1], [1, 2], [2, 3], [1, 4], [4, 5]], "steps": [{"at": 0, "card": "It must be the store", "say": "At the start the agent guesses: it must be the store."}, {"at": 1, "card": "It is the store", "say": "Now it stands in the talk. A little later nobody knows that it was a guess."}, {"at": null, "card": "", "say": "From now on it believes it, and changes three files that were fine.", "lit": [2, 3]}, {"at": 4, "card": "Is it the store?", "say": "So you look early: how do you know that it is the store?"}, {"at": 5, "card": "It was the date", "say": "It checks. No, it was the date! One question saved an hour."}], "tall": true}</script></figure>
+<!-- /moving pictures -->
     <p>
       The most consequential failure mode isn't a stuck loop at all —
       it's an early wrong inference that the model treats as settled,
@@ -287,6 +293,9 @@ Turn 6 (assistant):
 
   <section id="premature-done" class="subtopic">
     <h2>Premature "Done": a Clean Stop That Isn't True</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "The agent says: \"Done!\" What do you do?", "options": ["Be happy", "Try it"], "right": 1, "yes": "Yes. \"Done\" only means: it wants nothing more.", "no": "Did you see it work?"}</script></div>
+<!-- /moving pictures -->
     <p>
       Chapter 4 named the clean stop precisely: a turn with no tool
       call, which the harness reads as "the model believes there's
@@ -335,6 +344,9 @@ Turn 6 (assistant):
 
   <section id="mitigation" class="subtopic">
     <h2>Mitigation Patterns: What the Human Actually Does</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "The talk is long and quite mixed up. What helps most?", "options": ["Write more and more", "Begin fresh, with a short summary"], "right": 1, "yes": "Yes. A clean table for a new start.", "no": "Does more paper make the table cleaner?"}</script></div>
+<!-- /moving pictures -->
     <p>
       All four failure modes above share one root cause: a fresh
       prediction each turn, conditioned on whatever the conversation
@@ -485,6 +497,18 @@ Turn 6 (assistant):
     <span class="label">Interview questions (4 levels)</span>
     See <a href="interview-questions.html">Chapter 5 interview questions</a>.
   </div>
+
+<!-- sources -->
+<section class="sources" id="sources">
+  <h2>Where this comes from</h2>
+  <p>Original papers and official guides. Read one when you want to know more.</p>
+  <ul>
+    <li><a href="https://arxiv.org/abs/2503.13657">Why Do Multi-Agent LLM Systems Fail?</a> <span>Cemri and others, 2025</span><br>Typical ways to go wrong, sorted.</li>
+    <li><a href="https://arxiv.org/abs/2310.01798">Large Language Models Cannot Self-Correct Reasoning Yet</a> <span>Huang and others, 2023</span><br>Why the agent does not see its own mistake.</li>
+    <li><a href="https://proceedings.mlr.press/v81/buolamwini18a.html">Gender Shades</a> <span>Buolamwini and Gebru, 2018</span><br>How repeated tries make it worse or better.</li>
+  </ul>
+</section>
+<!-- /sources -->
 
   <div class="chapter-nav">
     <a href="../../index.html">&larr; All Chapters</a>

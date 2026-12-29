@@ -90,6 +90,9 @@
 
   <section id="context" class="subtopic">
     <h2>Enough Context, Not All the Context</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "You tell a painter only: \"Paint!\" What is missing?", "options": ["Nothing", "Which wall, and which colour"], "right": 1, "yes": "Yes. An agent needs that too.", "no": "Will they guess your favourite colour?"}</script></div>
+<!-- /moving pictures -->
     <p>
       A blank, one-line prompt forces the agent to spend its own
       plan/act/observe cycles just figuring out what you meant — cycles
@@ -129,6 +132,9 @@
 
   <section id="scoping" class="subtopic">
     <h2>Scoping the Task: Not Trivial, Not Open-Ended</h2>
+<!-- moving pictures -->
+<figure class="flow"><script type="application/json">{"title": "From a wish to a good task", "stops": [{"art": "cloud", "name": "A wish", "col": 0, "lane": 0}, {"art": "map", "name": "Where?", "col": 1, "lane": 0}, {"art": "star", "name": "When is it done?", "col": 2, "lane": 0}, {"art": "lock", "name": "What not to touch?", "col": 3, "lane": 0}, {"art": "robot", "name": "The agent", "col": 4, "lane": 0}], "links": [[0, 1], [1, 2], [2, 3], [3, 4]], "steps": [{"at": 0, "card": "The search is bad", "say": "\"The search is bad.\" Nobody can work with that."}, {"at": 1, "card": "In search.py", "say": "Where is it? In search.py."}, {"at": 2, "card": "Finds \"Müller\" too", "say": "When is it done? When it finds names with dots as well."}, {"at": 3, "card": "Not the store!", "say": "What should it leave alone? The store. There it has to ask first."}, {"at": 4, "card": "A clear task", "say": "Now it knows where to begin and where to stop."}]}</script></figure>
+<!-- /moving pictures -->
     <p>
       Scoping is a separate decision from context: it's about how big a
       slice of work you hand the agent in one request. Get it wrong in
@@ -194,6 +200,9 @@
 
   <section id="stopping" class="subtopic">
     <h2>Boundaries and When the Agent Should Stop and Ask</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "The agent sees: for this I have to change the payments. You did not speak about that. What should it do?", "options": ["Just do it", "Stop and ask"], "right": 1, "yes": "Yes. And you write that into the task before.", "no": "Would you like to be asked?"}</script></div>
+<!-- /moving pictures -->
     <p>
       Prompt 3 above did something prompt 1 didn't: it named a specific
       area the agent should not enter without checking in first
@@ -296,6 +305,17 @@
     <span class="label">Interview questions (4 levels)</span>
     See <a href="interview-questions.html">Chapter 2 interview questions</a>.
   </div>
+
+<!-- sources -->
+<section class="sources" id="sources">
+  <h2>Where this comes from</h2>
+  <p>Original papers and official guides. Read one when you want to know more.</p>
+  <ul>
+    <li><a href="https://code.claude.com/docs/en/best-practices">Best practices for a coding agent</a> <span>Anthropic</span><br>How to give a coding agent a good task.</li>
+    <li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview">Prompt engineering overview</a> <span>Claude documentation</span><br>Clear orders, with examples.</li>
+  </ul>
+</section>
+<!-- /sources -->
 
   <div class="chapter-nav">
     <a href="../../index.html">&larr; All Chapters</a>

@@ -94,6 +94,9 @@ error: write_file requires human confirmation, which was not granted</code></pre
 
   <section id="section-1" class="subtopic">
     <h2>Why CI Is the Hardest "Unattended" Case</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "The agent runs at night on a server and needs a yes. Who gives it?", "options": ["Somebody will be there", "Nobody"], "right": 1, "yes": "Yes. So decide before what it may do alone.", "no": "At three in the morning?"}</script></div>
+<!-- /moving pictures -->
     <p>
       It's worth being precise about what makes CI different from every
       other scenario this course has discussed, because the difference
@@ -161,6 +164,9 @@ read_file, list_directory, git_status, git_diff -&gt; ALLOWED -&gt; run normally
 
   <section id="section-2" class="subtopic">
     <h2>Two Use Cases: The Easy Half and the Hard Half</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "What is easier to allow: only read and comment, or repair as well?", "options": ["Read and comment", "Repair as well"], "right": 0, "yes": "Yes. Begin with that.", "no": "What can break if it only reads?"}</script></div>
+<!-- /moving pictures -->
     <p>
       Per <code>docs/curriculum/CURRICULUM_MAP.md</code>'s own framing
       for this module, "PR review bots and CI troubleshooting agents,
@@ -388,6 +394,9 @@ def git_commit(message):
 
   <section id="section-4" class="subtopic">
     <h2>A Real CI Wiring</h2>
+<!-- moving pictures -->
+<figure class="flow"><script type="application/json">{"title": "The agent on the server", "stops": [{"art": "person", "name": "You send code", "col": 0, "lane": 0}, {"art": "gear", "name": "The server starts", "col": 1, "lane": 0}, {"art": "robot", "name": "The agent looks", "col": 2, "lane": 0}, {"art": "lock", "name": "Its small rules", "col": 3, "lane": 0}, {"art": "mail", "name": "A comment", "col": 3, "lane": 1}, {"art": "person", "name": "You decide", "col": 2, "lane": 1}], "links": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5]], "steps": [{"at": 0, "card": "New code", "say": "You send new code to the project."}, {"at": 1, "card": "New code", "say": "The server wakes up by itself."}, {"at": 2, "card": "Line 12?", "say": "The agent reads and finds something in line 12."}, {"at": 3, "card": "Line 12?", "say": "Its rules for the night are small: read and comment. Nothing else."}, {"at": 4, "card": "\"Line 12: look here\"", "say": "So it writes a comment."}, {"at": 5, "card": "\"Line 12: look here\"", "say": "And a person decides if the code comes in."}], "tall": true}</script></figure>
+<!-- /moving pictures -->
     <p>
       All of the above is harness logic — testable and, in this
       chapter's project, actually tested, entirely offline. But the
@@ -614,6 +623,17 @@ STILL NEEDS CHAPTER 3'S FULL CHECKLIST, EVERY TIME, NO EXCEPTIONS:
     <span class="label">Interview questions (4 levels)</span>
     See <a href="interview-questions.html">Chapter 12 interview questions</a>.
   </div>
+
+<!-- sources -->
+<section class="sources" id="sources">
+  <h2>Where this comes from</h2>
+  <p>Original papers and official guides. Read one when you want to know more.</p>
+  <ul>
+    <li><a href="https://docs.github.com/en/actions/reference/security/secure-use">Secure use reference for GitHub Actions</a> <span>GitHub</span><br>Secrets and rights on the server.</li>
+    <li><a href="https://docs.github.com/en/actions/get-started/quickstart">Quickstart for GitHub Actions</a> <span>GitHub documentation</span><br>How a job starts by itself.</li>
+  </ul>
+</section>
+<!-- /sources -->
 
   <div class="chapter-nav">
     <a href="../../index.html">&larr; All Chapters</a>
